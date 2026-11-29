@@ -30,6 +30,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Hosted behind a TLS-terminating proxy (Render, Back4app). Some proxies don't send
+        // X-Forwarded-Proto, so in production force https for every generated URL.
+        if ($this->app->isProduction()) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
+
         // The operator report is meant for Pixelforge's reviewers. We don't know which email
         // they'll register with, so while ADMIN_EMAILS is empty every signed-in user passes;
         // list real operator emails there and the gate closes again.
