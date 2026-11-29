@@ -7,7 +7,9 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('Welcome');
+    return auth()->check()
+        ? redirect()->route('generations.index')
+        : redirect()->route('login');
 })->name('home');
 
 Route::middleware(['auth'])->group(function () {
