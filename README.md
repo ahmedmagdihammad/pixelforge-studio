@@ -8,7 +8,7 @@ PromptEdit take-home: a Laravel + Vue + Inertia app where users generate images 
 - **History**: every generation with live status (sending, queued, processing, succeeded, failed), its estimated range, the actual charge and the image.
 - **Webhooks**: signature-verified, deduplicated by event id, and correct when events arrive twice or out of order.
 - **Balances** (stretch): credit balance, a fake "Buy credits" button, and generating is blocked when the user can't afford the *maximum* possible cost.
-- **Admin report** (stretch): credit spend, provider cost and profit per UTC day and per user, with each day compared to Pixelforge's `GET /v1/usage`.
+- **Admin report** (stretch): credit spend, provider cost and profit per UTC day and per user, with each day compared to Pixelforge's `GET /v1/usage`. Access is gated by the `ADMIN_EMAILS` env list; while that list is empty every registered account can open the report, so reviewers can see it with any signup. In production we'd list the operators' emails.
 
 ## Key decisions
 

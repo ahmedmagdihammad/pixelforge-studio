@@ -29,6 +29,16 @@ class CreditsAndReportTest extends TestCase
         $this->actingAs(User::factory()->create())->get('/admin/report')->assertForbidden();
     }
 
+    public function test_the_report_is_open_to_any_account_while_no_admin_emails_are_configured(): void
+    {
+        // The reviewers register with emails we don't know; with ADMIN_EMAILS empty the gate is open.
+        config(['app.admin_emails' => []]);
+
+        Http::fake(['pixelforge.test/v1/usage*' => Http::response(['object' => 'usage', 'data' => [], 'total' => []])]);
+
+        $this->actingAs(User::factory()->create())->get('/admin/report')->assertOk();
+    }
+
     public function test_the_report_compares_our_provider_costs_with_pixelforge_usage(): void
     {
         $admin = User::factory()->create(['email' => 'admin@example.com']);

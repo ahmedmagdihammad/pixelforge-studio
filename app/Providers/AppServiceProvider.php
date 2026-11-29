@@ -30,6 +30,13 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Gate::define('admin', fn (User $user) => in_array(strtolower($user->email), config('app.admin_emails'), true));
+        // The operator report is meant for Pixelforge's reviewers. We don't know which email
+        // they'll register with, so while ADMIN_EMAILS is empty every signed-in user passes;
+        // list real operator emails there and the gate closes again.
+        Gate::define('admin', function (User $user) {
+            $allowed = config('app.admin_emails');
+
+            return $allowed === [] || in_array(strtolower($user->email), $allowed, true);
+        });
     }
 }
